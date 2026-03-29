@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DTF Baskı Razgrad | Profesyonel Tekstil Baskı Çözümleri</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #1A1A2E;
+            --light: #F7F7F7;
+            --success: #28a745;
+            --warning: #ffc107;
+            --gradient: linear-gradient(135deg, #FF6B35 0%, #F7C59F 100%);
+            --gradient-blue: linear-gradient(135deg, #004E89 0%, #1A1A2E 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient);
+            color: white !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(26,26,46,0.9) 0%, rgba(0,78,137,0.8) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231A1A2E" width="1200" height="600"/><path fill="%23FF6B35" opacity="0.1" d="M0,300 Q300,200 600,300 T1200,300 L1200,600 L0,600 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,107,53,0.2);
+            border: 1px solid var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-feature {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-feature h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-feature p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,107,53,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--accent);
+        }
+
+        .btn-large {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Floating Phone */
+        .phone-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gradient);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+            z-index: 999;
+            animation: pulse 2s infinite;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Pricing Calculator Section */
+        .pricing-section {
+            background: var(--light);
+        }
+
+        .pricing-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .pricing-tabs {
+            display: flex;
+            background: var(--accent);
+        }
+
+        .pricing-tab {
+            flex: 1;
+            padding: 1.5rem;
+            background: transparent;
+            border: none;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .pricing-tab.active {
+            background: var(--primary);
+        }
+
+        .pricing-tab:hover:not(.active) {
+            background: rgba(255,107,53,0.3);
+        }
+
+        .pricing-content {
+            padding: 3rem;
+            display: none;
+        }
+
+        .pricing-content.active {
+            display: block;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .calc-inputs h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .qty-input {
+            width: 80px !important;
+            text-align: center !important;
+        }
+
+        .calc-result {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--primary);
+        }
+
+        .price-display {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .price-label {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .price-currency {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .price-breakdown {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 2px solid var(--primary);
+        }
+
+        /* Design Studio Section */
+        .design-section {
+            background: white;
+        }
+
+        .design-studio {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .upload-area {
+            border: 3px dashed #ccc;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background: rgba(255,107,53,0.05);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-area h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .file-types {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .file-type {
+            background: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            border: 1px solid #ddd;
+        }
+
+        .design-preview {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+        }
+
+        .preview-canvas {
+            width: 100%;
+            height: 300px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .preview-placeholder {
+            text-align: center;
+            color: #999;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .design-tools {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .tool-btn {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tool-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tool-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Order Section */
+        .order-section {
+            background: var(--light);
+        }
+
+        .order-steps {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .order-step {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .order-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .order-step.active {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .order-step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .order-step.active .order-step-number {
+            background: white;
+            color: var(--primary);
+        }
+
+        .order-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #eee;
+        }
+
+        /* Tracking Section */
+        .tracking-section {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: white;
+        }
+
+        .tracking-section .section-title h2,
+        .tracking-section .section-title p {
+            color: white;
+        }
+
+        .tracking-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tracking-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .tracking-input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tracking-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .tracking-btn {
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tracking-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+        }
+
+        .tracking-result {
+            background: white;
+            color: #333;
+            padding: 2rem;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .tracking-result.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .status-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .status-timeline::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+
+        .status-step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .status-dot {
+            width: 30px;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .status-step.completed .status-dot {
+            background: var(--success);
+        }
+
+        .status-step.active .status-dot {
+            background: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        .status-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .status-step.completed .status-label,
+        .status-step.active .status-label {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            border-top: 2px solid var(--primary);
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            background: var(--accent);
+            color: white;
+        }
+
+        .gallery-section .section-title h2 {
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 300px;
+            background: linear-gradient(45deg, #2a2a4a, #1A1A2E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 2rem 1rem 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--light);
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .address-box {
+            background: linear-gradient(135deg, rgba(255,107,53,0.1) 0%, rgba(0,78,137,0.1) 100%);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 0 15px 15px 0;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .address-box h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .address-box p {
+            color: #555;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .map-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .contact-info-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-item-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .info-item h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .info-item a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--accent);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-features {
+                grid-template-columns: 1fr;
+            }
+
+            .calc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .design-studio {
+                grid-template-columns: 1fr;
+            }
+
+            .order-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tracking-input-group {
+                flex-direction: column;
+            }
+
+            .phone-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">DTF RAZGRAD</div>
+        <ul class="nav-links">
+            <li><a href="#home">Ana Sayfa</a></li>
+            <li><a href="#pricing">Fiyat Hesapla</a></li>
+            <li><a href="#design">Tasarım Yükle</a></li>
+            <li><a href="#order">Sipariş Ver</a></li>
+            <li><a href="#tracking">Sipariş Takip</a></li>
+            <li><a href="#contact" class="nav-cta">İletişim</a></li>
+        </ul>
+        <div class="mobile-menu" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Floating Phone -->
+    <a href="tel:+359878611202" class="phone-float" title="Hemen Ara">📞</a>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="location-badge">📍 Razgrad, Bulgaristan</div>
+            <h1>Profesyonel <span>DTF Baskı</span> Çözümleri</h1>
+            <p>Online fiyat hesaplama, tasarım yükleme ve sipariş takibi ile DTF baskı hizmetleri</p>
+            
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">💰</div>
+                    <h3>Anında Fiyat</h3>
+                    <p>Online hesaplayıcı</p>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">🎨</div>
+                    <h3>Tasarım Yükle</h3>
+                    <p>Kolay dosya gönderimi</p>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">📦</div>
+                    <h3>Sipariş Takibi</h3>
+                    <p>Canlı durum güncellemesi</p>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#pricing" class="btn btn-primary btn-large">💰 Fiyat Hesapla</a>
+                <a href="#order" class="btn btn-secondary btn-large">🛒 Hemen Sipariş Ver</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Calculator Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-title scroll-reveal">
+            <h2>Online Fiyat Hesaplayıcı</h2>
+            <p>Ürün tipi, adet ve boyuta göre anında fiyat teklifi alın</p>
+        </div>
+
+        <div class="pricing-container scroll-reveal">
+            <div class="pricing-tabs">
+                <button class="pricing-tab active" onclick="switchTab('tshirt')">👕 T-Shirt</button>
+                <button class="pricing-tab" onclick="switchTab('hoodie')">🧥 Sweatshirt</button>
+                <button class="pricing-tab" onclick="switchTab('accessory')">🧢 Aksesuar</button>
+                <button class="pricing-tab" onclick="switchTab('uv')">☕ UV DTF</button>
+            </div>
+
+            <!-- T-Shirt Calculator -->
+            <div id="tshirt" class="pricing-content active">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <h3>Sipariş Detayları</h3>
+                        
+                        <div class="input-group">
+                            <label>Ürün Rengi</label>
+                            <select id="shirtColor" onchange="calculatePrice()">
+                                <option value="white">Beyaz (Daha Ucuz)</option>
+                                <option value="colored">Renkli (Ek Maliyet)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Baskı Boyutu (cm)</label>
+                            <select id="printSize" onchange="calculatePrice()">
+                                <option value="a5">A5 (15x21 cm) - Standart</option>
+                                <option value="a4">A4 (21x30 cm) - Popüler</option>
+                                <option value="a3">A3 (30x42 cm) - Büyük</option>
+                                <option value="custom">Özel Boyut</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Adet</label>
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="changeQty(-1)">-</button>
+                                <input type="number" id="quantity" class="qty-input" value="10" min="1" onchange="calculatePrice()">
+                                <button class="qty-btn" onclick="changeQty(1)">+</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Ek Hizmetler</label>
+                            <div style="display: grid; gap: 0.5rem;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal; cursor: pointer;">
+                                    <input type="checkbox" id="express" onchange="calculatePrice()"> 
+                                    <span>⚡ Ekspres Teslimat (+50%)</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal; cursor: pointer;">
+                                    <input type="checkbox" id="design" onchange="calculatePrice()"> 
+                                    <span>🎨 Tasarım Düzenleme (+20 BGN)</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal; cursor: pointer;">
+                                    <input type="checkbox" id="packaging" onchange="calculatePrice()"> 
+                                    <span>🎁 Özel Paketleme (+5 BGN)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-result">
+                        <div class="price-display">
+                            <div class="price-label">Toplam Tutar</div>
+                            <div class="price-value">
+                                <span id="totalPrice">85</span>
+                                <span class="price-currency">BGN</span>
+                            </div>
+                        </div>
+
+                        <div class="price-breakdown">
+                            <div class="breakdown-item">
+                                <span>Birim Fiyat:</span>
+                                <span id="unitPrice">8.50 BGN</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Adet:</span>
+                                <span id="qtyDisplay">10</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>İndirim:</span>
+                                <span id="discount">-15 BGN</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Ek Hizmetler:</span>
+                                <span id="extras">0 BGN</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Toplam:</span>
+                                <span id="finalTotal">85 BGN</span>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="goToOrder()">
+                            🛒 Bu Fiyatla Sipariş Ver
+                        </button>
+                        <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                            * Fiyatlar yaklaşık değerlerdir. Kesin fiyat için tasarımınızı yükleyin.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other tabs (simplified for demo) -->
+            <div id="hoodie" class="pricing-content">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <h3>Sweatshirt Detayları</h3>
+                        <p>Sweatshirt baskıları için fiyatlandırma yapılmaktadır. Temel fiyat: 12 BGN/adet</p>
+                    </div>
+                    <div class="calc-result">
+                        <div class="price-display">
+                            <div class="price-value">12<span class="price-currency">BGN/adet</span></div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="switchTab('tshirt')">T-Shirt Hesaplayıcıya Git</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="accessory" class="pricing-content">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <h3>Aksesuar Fiyatları</h3>
+                        <ul style="line-height: 2;">
+                            <li>🧢 Şapka Baskı: 8 BGN</li>
+                            <li>🎒 Çanta Baskı: 10 BGN</li>
+                            <li>🏷️ Etiket Baskı: 0.50 BGN/adet</li>
+                            <li>🧦 Çorap Baskı: 6 BGN</li>
+                        </ul>
+                    </div>
+                    <div class="calc-result">
+                        <button class="btn btn-primary" style="width: 100%;" onclick="goToOrder()">Sipariş Ver</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="uv" class="pricing-content">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <h3>UV DTF Baskı</h3>
+                        <p>Sert yüzeyler için UV DTF teknolojisi:</p>
+                        <ul style="line-height: 2; margin-top: 1rem;">
+                            <li>☕ Kupa Baskı: 15 BGN</li>
+                            <li>📱 Telefon Kılıfı: 12 BGN</li>
+                            <li>🔑 Anahtarlık: 8 BGN</li>
+                            <li>📔 Defter: 18 BGN</li>
+                        </ul>
+                    </div>
+                    <div class="calc-result">
+                        <button class="btn btn-primary" style="width: 100%;" onclick="goToOrder()">Sipariş Ver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Studio Section -->
+    <section class="design-section" id="design">
+        <div class="section-title scroll-reveal">
+            <h2>Online Tasarım Stüdyosu</h2>
+            <p>Tasarımlarınızı yükleyin, önizleyin ve düzenleyin</p>
+        </div>
+
+        <div class="design-studio scroll-reveal">
+            <div class="upload-area" id="dropZone" ondrop="dropHandler(event)" ondragover="dragOverHandler(event)" ondragleave="dragLeaveHandler(event)">
+                <div class="upload-icon">📤</div>
+                <h3>Tasarımınızı Yükleyin</h3>
+                <p>Sürükle-bırak veya tıklayarak seçin</p>
+                <input type="file" id="fileInput" style="display: none;" accept=".png,.jpg,.jpeg,.pdf,.ai,.psd,.svg" onchange="handleFile(this.files[0])">
+                <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()" style="margin-top: 1rem;">
+                    Dosya Seç
+                </button>
+                <div class="file-types" style="margin-top: 1.5rem;">
+                    <span class="file-type">PNG</span>
+                    <span class="file-type">JPG</span>
+                    <span class="file-type">PDF</span>
+                    <span class="file-type">AI</span>
+                    <span class="file-type">PSD</span>
+                    <span class="file-type">SVG</span>
+                </div>
+            </div>
+
+            <div class="design-preview">
+                <h3 style="margin-bottom: 1rem; color: var(--accent);">Önizleme & Düzenleme</h3>
+                <div class="preview-canvas" id="previewCanvas">
+                    <div class="preview-placeholder">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🖼️</div>
+                        <p>Tasarım yüklendiğinde burada görünecek</p>
+                    </div>
+                </div>
+
+                <div class="design-tools">
+                    <button class="tool-btn" onclick="adjustDesign('rotate')">🔄 Döndür</button>
+                    <button class="tool-btn" onclick="adjustDesign('flip')">↔️ Ayna</button>
+                    <button class="tool-btn" onclick="adjustDesign('contrast')">⚡ Kontrast</button>
+                    <button class="tool-btn" onclick="adjustDesign('brightness')">💡 Parlaklık</button>
+                    <button class="tool-btn" onclick="adjustDesign('crop')">✂️ Kırp</button>
+                    <button class="tool-btn" onclick="adjustDesign('resize')">📐 Boyutlandır</button>
+                    <button class="tool-btn" onclick="adjustDesign('remove-bg')">🎯 Arka Plan Sil</button>
+                    <button class="tool-btn active" onclick="showMockup()">👕 Mockup Gör</button>
+                </div>
+
+                <div style="margin-top: 1.5rem; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--accent);">📋 Dosya Kontrol Listesi</h4>
+                    <ul style="font-size: 0.9rem; color: #666; line-height: 1.8;">
+                        <li id="check-res">✓ Çözünürlük: 300 DPI minimum</li>
+                        <li id="check-size">✓ Boyut: A4 (21x30cm) için uygun</li>
+                        <li id="check-format">✓ Format: PNG veya PDF önerilir</li>
+                        <li id="check-color">✓ Renk: CMYK modu desteklenir</li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem; justify-content: center;" onclick="approveDesign()">
+                    ✅ Tasarımı Onayla & Devam Et
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order-section" id="order">
+        <div class="section-title scroll-reveal">
+            <h2>Sipariş Oluştur</h2>
+            <p>4 adımda kolay sipariş süreci</p>
+        </div>
+
+        <div class="order-steps scroll-reveal">
+            <div class="order-step active" onclick="goToStep(1)">
+                <div class="order-step-number">1</div>
+                <h4>Ürün Seç</h4>
+                <p>T-shirt, hoodie, aksesuar</p>
+            </div>
+            <div class="order-step" onclick="goToStep(2)">
+                <div class="order-step-number">2</div>
+                <h4>Tasarım Yükle</h4>
+                <p>Dosya gönder ve onayla</p>
+            </div>
+            <div class="order-step" onclick="goToStep(3)">
+                <div class="order-step-number">3</div>
+                <h4>Detaylar</h4>
+                <p>Adet, boyut, teslimat</p>
+            </div>
+            <div class="order-step" onclick="goToStep(4)">
+                <div class="order-step-number">4</div>
+                <h4>Ödeme</h4>
+                <p>Güvenli ödeme ve onay</p>
+            </div>
+        </div>
+
+        <div class="order-form-container scroll-reveal">
+            <!-- Step 1: Product Selection -->
+            <div class="form-step active" id="step1">
+                <h3 style="margin-bottom: 2rem; color: var(--accent);">1. Ürün Kategorisi Seçin</h3>
+                <div class="services-grid" style="margin-bottom: 2rem;">
+                    <div class="service-card" onclick="selectProduct('tshirt')" style="cursor: pointer;">
+                        <div class="service-icon">👕</div>
+                        <h3>T-Shirt</h3>
+                        <p>Beyaz/Renkli pamuk ve polyester karışımı tişörtler. S-5XL beden aralığı.</p>
+                        <div style="margin-top: 1rem; color: var(--primary); font-weight: 700;">8 BGN'den başlayan</div>
+                    </div>
+                    <div class="service-card" onclick="selectProduct('hoodie')" style="cursor: pointer;">
+                        <div class="service-icon">🧥</div>
+                        <h3>Sweatshirt</h3>
+                        <p>Kışlık kapüşonlu ve kapüşonsuz sweatshirtler. Kalın kumaş, sıcak tutar.</p>
+                        <div style="margin-top: 1rem; color: var(--primary); font-weight: 700;">15 BGN'den başlayan</div>
+                    </div>
+                    <div class="service-card" onclick="selectProduct('accessory')" style="cursor: pointer;">
+                        <div class="service-icon">🧢</div>
+                        <h3>Aksesuar</h3>
+                        <p>Şapka, çanta, çorap ve diğer tekstil ürünleri.</p>
+                        <div style="margin-top: 1rem; color: var(--primary); font-weight: 700;">5 BGN'den başlayan</div>
+                    </div>
+                    <div class="service-card" onclick="selectProduct('uv')" style="cursor: pointer;">
+                        <div class="service-icon">☕</div>
+                        <h3>UV DTF Ürünler</h3>
+                        <p>Kupa, telefon kılıfı, anahtarlık ve sert yüzey ürünleri.</p>
+                        <div style="margin-top: 1rem; color: var(--primary); font-weight: 700;">10 BGN'den başlayan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Design Upload -->
+            <div class="form-step" id="step2">
+                <h3 style="margin-bottom: 2rem; color: var(--accent);">2. Tasarımınızı Yükleyin</h3>
+                <div class="upload-area" style="margin-bottom: 2rem;">
+                    <div class="upload-icon">🎨</div>
+                    <h3>Tasarım Yükleme</h3>
+                    <p>Yüksek çözünürlüklü dosyanızı buraya bırakın</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">Dosya Seç</button>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+                    <h4 style="margin-bottom: 1rem;">💡 Tasarım İpuçları:</h4>
+                    <ul style="margin-left: 1.5rem; line-height: 2; color: #666;">
+                        <li>Minimum 300 DPI çözünürlük önerilir</li>
+                        <li>PNG formatı transparan arka plan için idealdir</li>
+                        <li>CMYK renk modu baskıya hazır demektir</li>
+                        <li>Maksimum dosya boyutu: 50MB</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 3: Details -->
+            <div class="form-step" id="step3">
+                <h3 style="margin-bottom: 2rem; color: var(--accent);">3. Sipariş Detayları</h3>
+                <div style="display: grid; gap: 1.5rem;">
+                    <div class="input-group">
+                        <label>Beden Dağılımı</label>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                            <div><label style="font-weight: normal; font-size: 0.9rem;">S</label><input type="number" placeholder="0" style="margin-top: 0.3rem;"></div>
+                            <div><label style="font-weight: normal; font-size: 0.9rem;">M</label><input type="number" placeholder="0" style="margin-top: 0.3rem;"></div>
+                            <div><label style="font-weight: normal; font-size: 0.9rem;">L</label><input type="number" placeholder="0" style="margin-top: 0.3rem;"></div>
+                            <div><label style="font-weight: normal; font-size: 0.9rem;">XL</label><input type="number" placeholder="0" style="margin-top: 0.3rem;"></div>
+                            <div><label style="font-weight: normal; font-size: 0.9rem;">XXL</label><input type="number" placeholder="0" style="margin-top: 0.3rem;"></div>
+                            <div><label style="font-weight: normal; font-size: 0.9rem;">3XL+</label><input type="number" placeholder="0" style="margin-top: 0.3rem;"></div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Teslimat Adresi</label>
+                        <textarea rows="3" placeholder="Tam adresinizi girin..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>İletişim Bilgileri</label>
+                        <input type="text" placeholder="Ad Soyad" style="margin-bottom: 0.5rem;">
+                        <input type="tel" placeholder="Telefon: +359 ..." value="+359 " style="margin-bottom: 0.5rem;">
+                        <input type="email" placeholder="E-posta adresi">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Notlar / Özel İstekler</label>
+                        <textarea rows="2" placeholder="Ekstra notlar..."></textarea>
+                    </div>
+                </div>
+
+                <div class="order-summary">
+                    <h4 style="margin-bottom: 1rem; color: var(--accent);">Sipariş Özeti</h4>
+                    <div class="summary-row">
+                        <span>Ürün:</span>
+                        <span id="summaryProduct">T-Shirt (Beyaz)</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Adet:</span>
+                        <span id="summaryQty">10 adet</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Birim Fiyat:</span>
+                        <span>8.50 BGN</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Ara Toplam:</span>
+                        <span>85 BGN</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Kargo:</span>
+                        <span>Ücretsiz (Razgrad içi)</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Toplam:</span>
+                        <span>85 BGN</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Payment -->
+            <div class="form-step" id="step4">
+                <h3 style="margin-bottom: 2rem; color: var(--accent);">4. Ödeme ve Onay</h3>
+                <div style="background: #f8f9fa; padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                    <h4 style="margin-bottom: 1.5rem;">💳 Ödeme Yöntemi Seçin</h4>
+                    <div style="display: grid; gap: 1rem; margin-bottom: 2rem;">
+                        <label style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: white; border-radius: 10px; cursor: pointer; border: 2px solid var(--primary);">
+                            <input type="radio" name="payment" checked>
+                            <span>💵 Kapıda Ödeme (Nakit/POS)</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: white; border-radius: 10px; cursor: pointer; border: 2px solid #e0e0e0;">
+                            <input type="radio" name="payment">
+                            <span>🏦 Banka Havalesi</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: white; border-radius: 10px; cursor: pointer; border: 2px solid #e0e0e0;">
+                            <input type="radio" name="payment">
+                            <span>📱 Revolut/PayPal</span>
+                        </label>
+                    </div>
+
+                    <div style="background: white; padding: 1.5rem; border-radius: 10px; border: 2px dashed var(--success);">
+                        <h4 style="color: var(--success); margin-bottom: 1rem;">✅ Sipariş Özeti</h4>
+                        <p><strong>Sipariş No:</strong> <span style="color: var(--primary); font-size: 1.2rem;">DTF-2026-00158</span></p>
+                        <p style="margin-top: 0.5rem;"><strong>Toplam:</strong> 85 BGN</p>
+                        <p style="margin-top: 0.5rem;"><strong>Tahmini Teslimat:</strong> 2-3 iş günü</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 1.2rem;" onclick="submitOrder()">
+                    ✅ Siparişi Onayla
+                </button>
+            </div>
+
+            <div class="form-navigation">
+                <button class="btn btn-secondary" onclick="prevStep()" id="prevBtn" style="display: none;">← Geri</button>
+                <button class="btn btn-primary" onclick="nextStep()" id="nextBtn">Devam Et →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracking Section -->
+    <section class="tracking-section" id="tracking">
+        <div class="section-title scroll-reveal">
+            <h2>Sipariş Takibi</h2>
+            <p>Sipariş numaranızı girerek durumunu görüntüleyin</p>
+        </div>
+
+        <div class="tracking-container scroll-reveal">
+            <div class="tracking-box">
+                <div class="tracking-input-group">
+                    <input type="text" class="tracking-input" id="trackingNumber" placeholder="Sipariş No: DTF-XXXX-XXXXX">
+                    <button class="tracking-btn" onclick="trackOrder()">🔍 Sorgula</button>
+                </div>
+
+                <div class="tracking-result" id="trackingResult">
+                    <h3 style="margin-bottom: 1rem; color: var(--accent);">Sipariş Detayları</h3>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <p style="color: #666; font-size: 0.9rem;">Sipariş No</p>
+                            <p style="font-weight: 700; color: var(--primary);">DTF-2026-00158</p>
+                        </div>
+                        <div>
+                            <p style="color: #666; font-size: 0.9rem;">Sipariş Tarihi</p>
+                            <p style="font-weight: 700;">29 Mart 2026</p>
+                        </div>
+                        <div>
+                            <p style="color: #666; font-size: 0.9rem;">Tahmini Teslimat</p>
+                            <p style="font-weight: 700; color: var(--success);">1 Nisan 2026</p>
+                        </div>
+                        <div>
+                            <p style="color: #666; font-size: 0.9rem;">Durum</p>
+                            <p style="font-weight: 700; color: var(--primary);">🖨️ Baskıda</p>
+                        </div>
+                    </div>
+
+                    <div class="status-timeline">
+                        <div class="status-step completed">
+                            <div class="status-dot">✓</div>
+                            <div class="status-label">Sipariş<br>Alındı</div>
+                        </div>
+                        <div class="status-step completed">
+                            <div class="status-dot">✓</div>
+                            <div class="status-label">Tasarım<br>Onaylandı</div>
+                        </div>
+                        <div class="status-step active">
+                            <div class="status-dot">●</div>
+                            <div class="status-label">Baskı<br>Yapılıyor</div>
+                        </div>
+                        <div class="status-step">
+                            <div class="status-dot"></div>
+                            <div class="status-label">Kalite<br>Kontrol</div>
+                        </div>
+                        <div class="status-step">
+                            <div class="status-dot"></div>
+                            <div class="status-label">Kargoya<br>Verildi</div>
+                        </div>
+                        <div class="status-step">
+                            <div class="status-dot"></div>
+                            <div class="status-label">Teslim<br>Edildi</div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem; color: var(--accent);">📦 Sipariş İçeriği</h4>
+                        <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
+                            <span>10x T-Shirt (Beyaz, L beden)</span>
+                            <span>85 BGN</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; margin-top: 0.5rem; font-weight: 700;">
+                            <span>Toplam</span>
+                            <span>85 BGN</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <button class="btn btn-primary" onclick="alert('PDF fatura indiriliyor...')">📄 Fatura İndir</button>
+                        <button class="btn btn-secondary" onclick="alert('Müşteri hizmetleri aranıyor...')" style="margin-left: 1rem;">📞 Destek</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-title scroll-reveal">
+            <h2>Örnek Çalışmalarımız</h2>
+            <p>DTF baskının sunduğu canlı renkler ve detay kalitesi</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item scroll-reveal">
+                <div style="font-size: 4rem;">👕</div>
+                <div class="gallery-overlay">
+                    <h4>T-Shirt Baskı</h4>
+                    <p>Canlı renkler, yumuşak dokunuş</p>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal">
+                <div style="font-size: 4rem;">🧢</div>
+                <div class="gallery-overlay">
+                    <h4>Şapka & Aksesuar</h4>
+                    <p>Eğimli yüzeylerde mükemmel yapışma</p>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal">
+                <div style="font-size: 4rem;">🏷️</div>
+                <div class="gallery-overlay">
+                    <h4>Etiket Baskı</h4>
+                    <p>Yıkamaya dayanıklı iç etiketler</p>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal">
+                <div style="font-size: 4rem;">☕</div>
+                <div class="gallery-overlay">
+                    <h4>UV DTF Ürünler</h4>
+                    <p>Sert yüzey baskı çözümleri</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-title scroll-reveal">
+            <h2>İletişim</h2>
+            <p>Sorularınız için bize ulaşın</p>
+        </div>
+        <div class="contact-container scroll-reveal">
+            <div class="address-box">
+                <h3>📍 Adresimiz</h3>
+                <p>bul. "Aprilsko Vastanie" 51, 7200 Razgrad<br>Bulgaristan</p>
+                <a href="https://maps.google.com/?q=bul.+Aprilsko+Vastanie+51+7200+Razgrad+Bulgaria" target="_blank" class="map-btn">
+                    🗺️ Haritada Gör
+                </a>
+            </div>
+
+            <div class="contact-info-box">
+                <div class="info-item">
+                    <div class="info-item-icon">📍</div>
+                    <h4>Adres</h4>
+                    <p>bul. "Aprilsko Vastanie" 51<br>7200 Razgrad, Bulgaristan</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">📞</div>
+                    <h4>Telefon</h4>
+                    <p><a href="tel:+359878611202">+359 878 611 202</a></p>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">✉️</div>
+                    <h4>E-posta</h4>
+                    <p><a href="mailto:info@dtfrazgrad.bg">info@dtfrazgrad.bg</a></p>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">🕐</div>
+                    <h4>Çalışma Saatleri</h4>
+                    <p>Pzt-Cum: 09:00 - 18:00<br>Cumartesi: 10:00 - 14:00</p>
+                </div>
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert('Mesajınız gönderildi! En kısa sürede dönüş yapacağız.');">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Adınız</label>
+                        <input type="text" placeholder="İsim Soyisim" required>
+                    </div>
+                    <div class="input-group">
+                        <label>E-posta</label>
+                        <input type="email" placeholder="ornek@email.com" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Mesajınız</label>
+                    <textarea rows="4" placeholder="Nasıl yardımcı olabilirim?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Gönder</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>DTF RAZGRAD</h4>
+                <p>Profesyonel DTF baskı hizmetleri. Online sipariş, fiyat hesaplama ve tasarım yükleme.</p>
+                <div class="social-links">
+                    <a href="#">f</a>
+                    <a href="#">in</a>
+                    <a href="#">ig</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Hızlı Linkler</h4>
+                <p><a href="#pricing">Fiyat Hesapla</a></p>
+                <p><a href="#design">Tasarım Yükle</a></p>
+                <p><a href="#order">Sipariş Ver</a></p>
+                <p><a href="#tracking">Sipariş Takip</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>İletişim</h4>
+                <p>📍 bul. "Aprilsko Vastanie" 51<br>7200 Razgrad</p>
+                <p>📞 <a href="tel:+359878611202">+359 878 611 202</a></p>
+                <p>✉️ <a href="mailto:info@dtfrazgrad.bg">info@dtfrazgrad.bg</a></p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 DTF Razgrad. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <h2 style="color: var(--success); margin-bottom: 1rem;">✅ Sipariş Alındı!</h2>
+            <p style="margin-bottom: 1.5rem;">Sipariş numaranız: <strong style="color: var(--primary); font-size: 1.3rem;">DTF-2026-00159</strong></p>
+            <p style="margin-bottom: 2rem; color: #666;">Sipariş durumunuzu "Sipariş Takibi" bölümünden takip edebilirsiniz.</p>
+            <button class="btn btn-primary" onclick="closeModal()" style="width: 100%; justify-content: center;">Tamam</button>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold
